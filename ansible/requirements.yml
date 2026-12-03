@@ -5,7 +5,6 @@
 # either (or both) can be an empty list, e.g., collections: [].
 collections:
   # Required by the following Ansible roles:
-  # - ansible-role-cdm-nessus-agent (uses amazon.aws.s3_object)
   # - ansible-role-crowdstrike (uses amazon.aws.s3_object)
   # - ansible-role-qualys-cloud-agent (uses amazon.aws.s3_object and
   #   amazon.aws.s3_object_info)
@@ -31,8 +30,6 @@ roles:
     src: https://github.com/cisagov/ansible-role-automated-security-updates
   - name: banner
     src: https://github.com/cisagov/ansible-role-banner
-  - name: cdm_nessus_agent
-    src: https://github.com/cisagov/ansible-role-cdm-nessus-agent
   - name: chrony_aws
     src: https://github.com/cisagov/ansible-role-chrony-aws
   - name: clamav
