@@ -49,21 +49,6 @@ data "terraform_remote_state" "ansible_role_cdm_certificates" {
   workspace = terraform.workspace
 }
 
-data "terraform_remote_state" "ansible_role_cdm_nessus_agent" {
-  backend = "s3"
-
-  config = {
-    bucket         = var.terraform_state_bucket
-    dynamodb_table = "terraform-state-lock"
-    encrypt        = true
-    key            = "ansible-role-cdm-nessus-agent/terraform.tfstate"
-    profile        = "cool-terraform-backend"
-    region         = "us-east-1"
-  }
-
-  workspace = terraform.workspace
-}
-
 data "terraform_remote_state" "ansible_role_crowdstrike" {
   backend = "s3"
 
