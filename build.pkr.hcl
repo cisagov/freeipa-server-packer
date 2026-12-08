@@ -1,7 +1,6 @@
 build {
   sources = [
-    # The CDM Nessus Agent does not support ARM64 on Fedora.
-    # "source.amazon-ebs.arm64",
+    "source.amazon-ebs.arm64",
     "source.amazon-ebs.x86_64",
   ]
 
