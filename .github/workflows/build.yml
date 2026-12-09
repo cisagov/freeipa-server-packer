@@ -311,8 +311,7 @@ jobs:
       fail-fast: false
       matrix:
         architecture:
-          # The CDM Nessus Agent does not support ARM64 on Fedora.
-          # - arm64
+          - arm64
           - x86_64
     steps:
       - name: Apply standard cisagov job preamble

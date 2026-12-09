@@ -1,7 +1,7 @@
-data "amazon-ami" "fedora_43_arm64" {
+data "amazon-ami" "fedora_45_arm64" {
   filters = {
     architecture        = "arm64"
-    name                = "Fedora-Cloud-Base-AmazonEC2.aarch64-43-*"
+    name                = "Fedora-Cloud-Base-AmazonEC2.aarch64-45-*"
     root-device-type    = "ebs"
     virtualization-type = "hvm"
   }
@@ -10,10 +10,10 @@ data "amazon-ami" "fedora_43_arm64" {
   region      = var.build_region
 }
 
-data "amazon-ami" "fedora_43_x86_64" {
+data "amazon-ami" "fedora_45_x86_64" {
   filters = {
     architecture        = "x86_64"
-    name                = "Fedora-Cloud-Base-AmazonEC2.x86_64-43-*"
+    name                = "Fedora-Cloud-Base-AmazonEC2.x86_64-45-*"
     root-device-type    = "ebs"
     virtualization-type = "hvm"
   }

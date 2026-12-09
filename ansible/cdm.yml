@@ -4,13 +4,8 @@
   become: true
   become_method: ansible.builtin.sudo
   tasks:
-    - name: Install CDM Nessus agent
-      ansible.builtin.include_role:
-        name: cdm_nessus_agent
-      vars:
-        cdm_nessus_agent_third_party_bucket_name: "{{ build_bucket }}"
-    # The Python code that will be run by cloud-init to link the
-    # Nessus Agent will require boto3
+    # The Python code that will be run by cloud-init to configure the
+    # CrowdStrike and Qualys agents will require boto3.
     - name: Install boto3
       ansible.builtin.package:
         name:
@@ -40,11 +35,4 @@
           # CrowdStrike and Qualys
           - direction: out
             port: 443
-            proto: tcp
-          # Tenable
-          - direction: in
-            port: 8834
-            proto: tcp
-          - direction: out
-            port: 8834
             proto: tcp
